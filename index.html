@@ -1,3 +1,4 @@
+<!-- HITK NotesHub — Designed & Built by Anish Roy -->
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -7,8 +8,8 @@
   <title>HITK NotesHub — Heritage Institute of Technology</title>
 
   <!-- Favicon & Mobile Icon -->
-  <link id="faviconLink" rel="icon" type="image/png" href="image_995439.png" />
-  <link id="appleIconLink" rel="apple-touch-icon" href="image_995439.png" />
+  <link id="faviconLink" rel="icon" type="image/jpeg" href="images.jpg" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="images.jpg" />
 
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -264,7 +265,7 @@
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <button onclick="switchTab('home')" class="flex items-center gap-3 text-left tap-spring min-w-0">
         <div class="w-10 h-10 rounded-xl logo-badge shadow-lg ring-2 ring-indigo-400/25">
-          <img class="brand-logo-img" src="image_995439.png" alt="HITK Logo"
+          <img class="brand-logo-img" src="images.jpg" alt="HITK Logo"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-extrabold text-sm">H</div>
         </div>
@@ -313,7 +314,7 @@
 
         <div class="hidden sm:flex items-center gap-3 shrink-0">
           <div class="w-20 h-20 rounded-2xl logo-badge shadow-2xl ring-2 ring-indigo-400/35">
-            <img class="brand-logo-img" src="image_995439.png" alt="HITK Emblem"
+            <img class="brand-logo-img" src="images.jpg" alt="HITK Emblem"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-extrabold text-3xl">H</div>
           </div>
@@ -409,16 +410,15 @@
           </button>
         </div>
 
-        <!-- Brand & Logo Customization Card -->
         <div class="glass rounded-3xl p-5 sm:p-7 space-y-4">
           <div class="flex items-center justify-between gap-3 flex-wrap">
             <div>
               <h3 class="font-bold text-base text-t-primary">Brand &amp; Logo Customization</h3>
-              <p class="text-xs text-t-muted">Saved on this browser (localStorage). For all classmates permanently, replace <code class="text-indigo-300">image_995439.png</code> in GitHub.</p>
+              <p class="text-xs text-t-muted">Saved on this browser (localStorage). For all classmates permanently, replace <code class="text-indigo-300">images.jpg</code> in GitHub.</p>
             </div>
             <div class="flex items-center gap-3">
               <div class="w-12 h-12 rounded-2xl logo-badge ring-2 ring-indigo-400/35">
-                <img class="brand-logo-img" src="image_995439.png" alt="Preview Logo"
+                <img class="brand-logo-img" src="images.jpg" alt="Preview Logo"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                 <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-extrabold text-base">H</div>
               </div>
@@ -484,6 +484,10 @@
         </div>
       </div>
     </section>
+
+    <footer class="pt-6 pb-2 text-center text-xs text-t-muted">
+      Crafted with ❤️ • Made by <span class="font-bold text-indigo-400">Anish Roy</span> • HITK NotesHub
+    </footer>
   </main>
 
   <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 glass rounded-2xl p-1.5 grid grid-cols-3 gap-1 shadow-2xl">
@@ -497,6 +501,27 @@
       <span class="text-base">🔐</span><span>Admin</span>
     </button>
   </nav>
+
+  <!-- Made by Anish Roy Watermark -->
+  <div style="
+    position: fixed;
+    bottom: 76px;
+    right: 16px;
+    z-index: 30;
+    pointer-events: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(148, 163, 184, 0.55);
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 5px 11px;
+    border-radius: 9999px;
+  ">
+    Made by <span style="color: #818cf8; font-weight: 700;">Anish Roy</span>
+  </div>
 
   <div id="renameModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="glass rounded-3xl p-6 w-full max-w-md space-y-4 modal-pop">
@@ -515,7 +540,7 @@
     const SUPABASE_URL = 'https://fsoiynwwqwsptygnmuwm.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uRvEysawHo2KjXMKT8YMXA_LlqEcu37';
     const SUPABASE_BUCKET = 'Notes';
-    const DEFAULT_LOGO = 'image_995439.png';
+    const DEFAULT_LOGO = 'images.jpg';
     const DEFAULT_TITLE = 'HITK NotesHub';
     const DEFAULT_SUBTITLE = 'Heritage Institute of Technology • Kolkata';
 

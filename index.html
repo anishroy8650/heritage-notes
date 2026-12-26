@@ -25,37 +25,38 @@
     :root {
       --bg-primary: #060913;
       --bg-secondary: #0f172a;
-      --glass-bg: rgba(15, 23, 42, 0.62);
+      --glass-bg: rgba(15, 23, 42, 0.64);
       --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-highlight: rgba(255, 255, 255, 0.05);
+      --glass-highlight: rgba(255, 255, 255, 0.06);
       --text-primary: #f8fafc;
       --text-muted: #94a3b8;
-      --input-bg: rgba(15, 23, 42, 0.72);
+      --input-bg: rgba(15, 23, 42, 0.74);
       --accent-1: #6366f1;
       --accent-2: #06b6d4;
       --accent-3: #a855f7;
-      --grid-color: rgba(255, 255, 255, 0.025);
+      --grid-color: rgba(255, 255, 255, 0.026);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html[data-theme="oled"] {
       --bg-primary: #000000;
       --bg-secondary: #09090d;
-      --glass-bg: rgba(12, 12, 18, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --input-bg: rgba(16, 16, 24, 0.9);
+      --glass-bg: rgba(12, 12, 18, 0.8);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --input-bg: rgba(16, 16, 24, 0.92);
       --grid-color: rgba(255, 255, 255, 0.02);
     }
 
     html[data-theme="light"] {
       --bg-primary: #f1f5f9;
       --bg-secondary: #ffffff;
-      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-bg: rgba(255, 255, 255, 0.8);
       --glass-border: rgba(15, 23, 42, 0.09);
-      --glass-highlight: rgba(255, 255, 255, 0.6);
+      --glass-highlight: rgba(255, 255, 255, 0.7);
       --text-primary: #0f172a;
       --text-muted: #475569;
-      --input-bg: rgba(248, 250, 252, 0.95);
-      --grid-color: rgba(15, 23, 42, 0.035);
+      --input-bg: rgba(248, 250, 252, 0.96);
+      --grid-color: rgba(15, 23, 42, 0.036);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -67,7 +68,7 @@
       color: var(--text-primary);
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background 0.35s ease, color 0.35s ease;
+      transition: background 0.35s var(--ease-spring), color 0.35s var(--ease-spring);
     }
 
     /* Animated Aurora Mesh + Subtle Grid */
@@ -85,24 +86,25 @@
         linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
       background-size: 42px 42px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 82% 62% at 50% 18%, black 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 82% 62% at 50% 18%, black 35%, transparent 100%);
     }
     .orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(95px);
+      filter: blur(96px);
       opacity: 0.3;
-      animation: floatOrb 20s ease-in-out infinite alternate;
+      will-change: transform;
+      animation: floatOrb 22s ease-in-out infinite alternate;
     }
     .orb-1 { width: 46vw; height: 46vw; background: radial-gradient(circle, #6366f1, transparent 70%); top: -14vw; left: -12vw; }
     .orb-2 { width: 42vw; height: 42vw; background: radial-gradient(circle, #06b6d4, transparent 70%); bottom: -14vw; right: -10vw; animation-delay: -7s; }
     .orb-3 { width: 32vw; height: 32vw; background: radial-gradient(circle, #a855f7, transparent 70%); top: 38%; left: 48%; transform: translate(-50%, -50%); opacity: 0.2; animation-delay: -13s; }
 
     @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(32px, -24px) scale(1.08); }
-      100% { transform: translate(-22px, 18px) scale(0.96); }
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(34px, -26px, 0) scale(1.08); }
+      100% { transform: translate3d(-24px, 18px, 0) scale(0.96); }
     }
 
     .glass {
@@ -110,7 +112,7 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16), inset 0 1px 0 var(--glass-highlight);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18), inset 0 1px 0 var(--glass-highlight);
     }
 
     .theme-input {
@@ -118,11 +120,11 @@
       border: 1px solid var(--glass-border);
       color: var(--text-primary);
       outline: none;
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
+      transition: border-color 0.22s var(--ease-spring), box-shadow 0.22s var(--ease-spring), background 0.22s var(--ease-spring);
     }
     .theme-input:focus {
       border-color: var(--accent-1);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.24);
     }
 
     .text-t-primary { color: var(--text-primary); }
@@ -135,7 +137,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: shimmer 6s linear infinite;
+      animation: shimmer 6.5s linear infinite;
     }
     @keyframes shimmer {
       to { background-position: 260% center; }
@@ -144,33 +146,56 @@
     /* Animated Note Cards */
     .note-card {
       position: relative;
-      transition: transform 0.26s cubic-bezier(.22,1,.36,1), border-color 0.26s ease, box-shadow 0.26s ease;
-      animation: cardIn 0.45s cubic-bezier(.22,1,.36,1) both;
+      overflow: hidden;
+      will-change: transform, opacity;
+      transition: transform 0.28s var(--ease-spring), border-color 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring);
+      animation: cardIn 0.48s var(--ease-spring) both;
+    }
+    .note-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), transparent 55%, rgba(6, 182, 212, 0.08));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-spring);
     }
     .note-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(99, 102, 241, 0.45);
-      box-shadow: 0 18px 40px -12px rgba(99, 102, 241, 0.28);
+      transform: translate3d(0, -5px, 0);
+      border-color: rgba(99, 102, 241, 0.48);
+      box-shadow: 0 20px 44px -14px rgba(99, 102, 241, 0.32);
     }
+    .note-card:hover::before { opacity: 1; }
     @keyframes cardIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    /* View Transition */
+    /* Smooth View Transitions */
     .view-fade {
-      animation: viewIn 0.35s cubic-bezier(.22,1,.36,1) both;
+      will-change: transform, opacity;
+      animation: viewIn 0.36s var(--ease-spring) both;
     }
     @keyframes viewIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
+    /* Tap Spring + Icon Spin */
     .tap-spring {
-      transition: transform 0.18s cubic-bezier(.22,1,.36,1), filter 0.18s ease, opacity 0.18s ease;
+      transition: transform 0.18s var(--ease-spring), filter 0.18s ease, opacity 0.18s ease, background 0.2s ease;
     }
     .tap-spring:hover { filter: brightness(1.06); }
     .tap-spring:active { transform: scale(0.95); }
+
+    .spin-once {
+      display: inline-block;
+      animation: spinRefresh 0.55s var(--ease-spring);
+    }
+    @keyframes spinRefresh {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
 
     .logo-badge {
       background: #ffffff;
@@ -188,27 +213,54 @@
     }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
-      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
       100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    /* Skeleton Shimmer */
+    .skeleton {
+      position: relative;
+      overflow: hidden;
+      background: rgba(148, 163, 184, 0.12);
+    }
+    .skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      animation: skeletonSweep 1.35s ease-in-out infinite;
+    }
+    @keyframes skeletonSweep {
+      100% { transform: translateX(100%); }
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Modal pop */
+    /* Modal & Drawer Pop */
     .modal-pop {
-      animation: modalIn 0.25s cubic-bezier(.22,1,.36,1) both;
+      will-change: transform, opacity;
+      animation: modalIn 0.28s var(--ease-spring) both;
     }
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body class="pb-28 md:pb-12">
 
   <!-- Animated Background -->
-  <div class="bg-mesh">
+  <div class="bg-mesh" aria-hidden="true">
     <div class="bg-grid"></div>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -305,7 +357,7 @@
         <button data-type="Image" onclick="setTypeFilter('Image')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">🖼️ Images</button>
         <button data-type="PYQ" onclick="setTypeFilter('PYQ')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">📝 PYQ</button>
         <button data-type="Cheatsheet" onclick="setTypeFilter('Cheatsheet')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">⚡ Cheatsheets</button>
-        <button onclick="fetchNotes()" class="ml-auto px-4 py-2 rounded-full text-xs font-semibold glass text-t-primary shrink-0 tap-spring flex items-center gap-1.5">
+        <button onclick="fetchNotes(true)" class="ml-auto px-4 py-2 rounded-full text-xs font-semibold glass text-t-primary shrink-0 tap-spring flex items-center gap-1.5">
           <span id="refreshIcon">↻</span> Refresh
         </button>
       </div>
@@ -467,7 +519,12 @@
       el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl text-white text-xs font-semibold shadow-2xl border modal-pop ${cls[type] || cls.info}`;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translate3d(0, 8px, 0)';
+        el.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
     }
     function escapeHtml(s) {
       return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
@@ -483,6 +540,23 @@
       if (!badge) return;
       badge.textContent = savedBookmarks.length;
       badge.classList.toggle('hidden', savedBookmarks.length === 0);
+    }
+    function renderSkeletons() {
+      const grid = document.getElementById('notesGrid');
+      if (!grid || allNotes.length > 0) return;
+      grid.innerHTML = Array.from({ length: 6 }, () => `
+        <div class="glass rounded-3xl p-5 space-y-4">
+          <div class="flex justify-between gap-2">
+            <div class="skeleton h-5 w-24 rounded-full"></div>
+            <div class="skeleton h-5 w-5 rounded-full"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="skeleton h-5 w-4/5 rounded-lg"></div>
+            <div class="skeleton h-3.5 w-2/5 rounded-lg"></div>
+          </div>
+          <div class="skeleton h-11 w-full rounded-xl"></div>
+        </div>
+      `).join('');
     }
     function switchTab(tab) {
       currentTab = tab;
@@ -585,13 +659,20 @@
         </div>
       </div>`).join('');
     }
-    async function fetchNotes() {
+    async function fetchNotes(animateBtn = false) {
       if (!supabaseClient) return;
+      const icon = document.getElementById('refreshIcon');
+      if (animateBtn && icon) {
+        icon.classList.remove('spin-once');
+        void icon.offsetWidth;
+        icon.classList.add('spin-once');
+      }
       const dot = document.getElementById('cloudStatusDot'), txt = document.getElementById('cloudStatusText');
       const { data, error } = await supabaseClient.from('notes').select('*').order('created_at', { ascending: false });
       if (error) {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400';
         txt.textContent = error.message;
+        renderNotes();
         return;
       }
       allNotes = data || [];
@@ -650,6 +731,7 @@
       updateSavedBadge();
       setTypeFilter('ALL');
       switchTab('home');
+      renderSkeletons();
 
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
       const { data: { session } } = await supabaseClient.auth.getSession();

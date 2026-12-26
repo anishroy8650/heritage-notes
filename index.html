@@ -7,8 +7,8 @@
   <title>HITK NotesHub — Heritage Institute of Technology</title>
 
   <!-- Favicon & Mobile Icon -->
-  <link rel="icon" type="image/png" href="image_995439.png" />
-  <link rel="apple-touch-icon" href="image_995439.png" />
+  <link id="faviconLink" rel="icon" type="image/png" href="image_995439.png" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="image_995439.png" />
 
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,7 +71,6 @@
       transition: background 0.35s var(--ease-spring), color 0.35s var(--ease-spring);
     }
 
-    /* Animated Aurora Mesh + Subtle Grid */
     .bg-mesh {
       position: fixed;
       inset: 0;
@@ -130,7 +129,6 @@
     .text-t-primary { color: var(--text-primary); }
     .text-t-muted { color: var(--text-muted); }
 
-    /* Gradient Shimmer Text */
     .shimmer-text {
       background: linear-gradient(90deg, #818cf8, #22d3ee, #c084fc, #818cf8);
       background-size: 260% auto;
@@ -143,7 +141,6 @@
       to { background-position: 260% center; }
     }
 
-    /* Animated Note Cards */
     .note-card {
       position: relative;
       overflow: hidden;
@@ -171,7 +168,6 @@
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    /* Smooth View Transitions */
     .view-fade {
       will-change: transform, opacity;
       animation: viewIn 0.36s var(--ease-spring) both;
@@ -181,7 +177,6 @@
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
-    /* Tap Spring + Icon Spin */
     .tap-spring {
       transition: transform 0.18s var(--ease-spring), filter 0.18s ease, opacity 0.18s ease, background 0.2s ease;
     }
@@ -217,7 +212,6 @@
       100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
     }
 
-    /* Skeleton Shimmer */
     .skeleton {
       position: relative;
       overflow: hidden;
@@ -238,7 +232,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Modal & Drawer Pop */
     .modal-pop {
       will-change: transform, opacity;
       animation: modalIn 0.28s var(--ease-spring) both;
@@ -259,7 +252,6 @@
 </head>
 <body class="pb-28 md:pb-12">
 
-  <!-- Animated Background -->
   <div class="bg-mesh" aria-hidden="true">
     <div class="bg-grid"></div>
     <div class="orb orb-1"></div>
@@ -277,12 +269,11 @@
           <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-extrabold text-sm">H</div>
         </div>
         <div class="min-w-0">
-          <div class="font-extrabold text-base sm:text-lg leading-tight truncate text-t-primary">HITK NotesHub</div>
-          <div class="text-[11px] text-t-muted truncate">Heritage Institute of Technology • Kolkata</div>
+          <div id="brandTitleText" class="font-extrabold text-base sm:text-lg leading-tight truncate text-t-primary">HITK NotesHub</div>
+          <div id="brandSubtitleText" class="text-[11px] text-t-muted truncate">Heritage Institute of Technology • Kolkata</div>
         </div>
       </button>
 
-      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-1 p-1 rounded-2xl glass">
         <button data-nav="home" onclick="switchTab('home')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold tap-spring">Notes</button>
         <button data-nav="bookmarks" onclick="switchTab('bookmarks')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold tap-spring flex items-center gap-1.5">
@@ -295,7 +286,6 @@
         </button>
       </nav>
 
-      <!-- Theme Switcher -->
       <button id="themeToggleBtn" onclick="cycleTheme()" title="Switch Theme"
               class="w-10 h-10 rounded-xl glass flex items-center justify-center text-t-primary tap-spring text-lg">
         🌙
@@ -303,12 +293,10 @@
     </div>
   </header>
 
-  <!-- Main -->
   <main class="max-w-6xl mx-auto px-4 pt-6 sm:pt-8 space-y-6">
 
     <!-- ================= HOME VIEW ================= -->
     <section id="view-home" class="space-y-6 view-fade">
-      <!-- Hero -->
       <div class="glass rounded-[28px] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 relative overflow-hidden">
         <div class="space-y-3 max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
@@ -332,7 +320,6 @@
         </div>
       </div>
 
-      <!-- Search + Semester -->
       <div class="flex flex-col sm:flex-row gap-3">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-t-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -350,7 +337,6 @@
         </select>
       </div>
 
-      <!-- Filter Chips -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <button data-type="ALL" onclick="setTypeFilter('ALL')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">All</button>
         <button data-type="PDF" onclick="setTypeFilter('PDF')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">📄 PDF</button>
@@ -362,10 +348,8 @@
         </button>
       </div>
 
-      <!-- Notes Grid -->
       <div id="notesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
 
-      <!-- Empty State -->
       <div id="emptyState" class="hidden glass rounded-3xl p-12 text-center space-y-2.5 view-fade">
         <div class="text-5xl">📚</div>
         <h3 class="font-bold text-lg text-t-primary">No notes found</h3>
@@ -389,7 +373,6 @@
 
     <!-- ================= ADMIN VIEW ================= -->
     <section id="view-admin" class="hidden space-y-5 view-fade">
-      <!-- Locked -->
       <div id="adminLockedCard" class="glass rounded-[28px] p-7 sm:p-9 max-w-md mx-auto text-center space-y-5">
         <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center text-white shadow-xl shadow-indigo-500/30 text-2xl">
           🔐
@@ -412,7 +395,6 @@
         </form>
       </div>
 
-      <!-- Unlocked -->
       <div id="adminUnlockedPanel" class="hidden space-y-5">
         <div class="glass rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -425,6 +407,47 @@
           <button onclick="adminSignOut()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold tap-spring">
             Sign Out
           </button>
+        </div>
+
+        <!-- Brand & Logo Customization Card -->
+        <div class="glass rounded-3xl p-5 sm:p-7 space-y-4">
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div>
+              <h3 class="font-bold text-base text-t-primary">Brand &amp; Logo Customization</h3>
+              <p class="text-xs text-t-muted">Saved on this browser (localStorage). For all classmates permanently, replace <code class="text-indigo-300">image_995439.png</code> in GitHub.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl logo-badge ring-2 ring-indigo-400/35">
+                <img class="brand-logo-img" src="image_995439.png" alt="Preview Logo"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-extrabold text-base">H</div>
+              </div>
+              <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/35 text-indigo-200 text-xs font-semibold tap-spring">
+                Upload Logo File
+                <input id="logoFileInput" type="file" accept="image/*" class="hidden" onchange="handleLogoFileUpload(event)" />
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="customLogoUrlInput" type="url" placeholder="Or paste direct image URL (https://...)"
+                   class="sm:col-span-2 min-h-[44px] px-4 rounded-2xl theme-input text-xs" />
+            <button type="button" onclick="applyLogoUrl()" class="min-h-[44px] rounded-2xl glass text-t-primary text-xs font-semibold tap-spring">
+              Apply Logo URL
+            </button>
+            <input id="customTitleInput" type="text" placeholder="Brand Title (default: HITK NotesHub)"
+                   class="min-h-[44px] px-4 rounded-2xl theme-input text-xs" />
+            <input id="customSubtitleInput" type="text" placeholder="Subtitle (default: Heritage Institute of Technology • Kolkata)"
+                   class="min-h-[44px] px-4 rounded-2xl theme-input text-xs" />
+            <div class="flex gap-2">
+              <button type="button" onclick="saveBrandingText()" class="flex-1 min-h-[44px] rounded-2xl bg-indigo-500/25 border border-indigo-500/40 text-indigo-200 text-xs font-semibold tap-spring">
+                Save Text
+              </button>
+              <button type="button" onclick="resetBranding()" class="px-3.5 min-h-[44px] rounded-2xl bg-white/5 border border-white/10 text-t-muted text-xs font-semibold tap-spring">
+                Reset
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="glass rounded-3xl p-5 sm:p-7 space-y-4">
@@ -463,7 +486,6 @@
     </section>
   </main>
 
-  <!-- Mobile Bottom Nav -->
   <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 glass rounded-2xl p-1.5 grid grid-cols-3 gap-1 shadow-2xl">
     <button data-nav="home" onclick="switchTab('home')" class="nav-btn min-h-[48px] rounded-xl text-xs font-semibold flex flex-col items-center justify-center gap-0.5 tap-spring">
       <span class="text-base">📚</span><span>Notes</span>
@@ -476,7 +498,6 @@
     </button>
   </nav>
 
-  <!-- Rename Modal -->
   <div id="renameModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="glass rounded-3xl p-6 w-full max-w-md space-y-4 modal-pop">
       <h3 class="font-bold text-lg text-t-primary">Rename Note</h3>
@@ -488,13 +509,15 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-24 md:bottom-6 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
     const SUPABASE_URL = 'https://fsoiynwwqwsptygnmuwm.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uRvEysawHo2KjXMKT8YMXA_LlqEcu37';
     const SUPABASE_BUCKET = 'Notes';
+    const DEFAULT_LOGO = 'image_995439.png';
+    const DEFAULT_TITLE = 'HITK NotesHub';
+    const DEFAULT_SUBTITLE = 'Heritage Institute of Technology • Kolkata';
 
     let supabaseClient = null, currentAdminUser = null, allNotes = [], currentTab = 'home', currentTypeFilter = 'ALL', renameTargetId = null;
     let savedBookmarks = JSON.parse(localStorage.getItem('hitk_bookmarks') || '[]');
@@ -509,6 +532,74 @@
       const c = document.documentElement.getAttribute('data-theme') || 'dark';
       applyTheme(THEMES[(THEMES.indexOf(c) + 1) % THEMES.length]);
     }
+    function setBrandImages(src) {
+      const safeSrc = src || DEFAULT_LOGO;
+      document.querySelectorAll('.brand-logo-img').forEach(img => {
+        img.style.display = 'block';
+        if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
+        img.src = safeSrc;
+      });
+      const fav = document.getElementById('faviconLink');
+      const apple = document.getElementById('appleIconLink');
+      if (fav) fav.href = safeSrc;
+      if (apple) apple.href = safeSrc;
+    }
+    function loadBranding() {
+      const logo = localStorage.getItem('hitk_custom_logo') || DEFAULT_LOGO;
+      const title = localStorage.getItem('hitk_brand_title') || DEFAULT_TITLE;
+      const subtitle = localStorage.getItem('hitk_brand_subtitle') || DEFAULT_SUBTITLE;
+
+      setBrandImages(logo);
+      document.getElementById('brandTitleText').textContent = title;
+      document.getElementById('brandSubtitleText').textContent = subtitle;
+      document.title = `${title} — ${subtitle.split('•')[0].trim()}`;
+
+      const urlInput = document.getElementById('customLogoUrlInput');
+      const titleInput = document.getElementById('customTitleInput');
+      const subInput = document.getElementById('customSubtitleInput');
+      if (urlInput && logo !== DEFAULT_LOGO && !logo.startsWith('data:')) urlInput.value = logo;
+      if (titleInput) titleInput.value = title;
+      if (subInput) subInput.value = subtitle;
+    }
+    function handleLogoFileUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem('hitk_custom_logo', reader.result);
+          setBrandImages(reader.result);
+          showToast('Logo uploaded & applied!', 'success');
+        } catch {
+          showToast('Image too large for browser storage. Use a Logo URL instead.', 'error');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+    function applyLogoUrl() {
+      const url = (document.getElementById('customLogoUrlInput')?.value || '').trim();
+      if (!url) return showToast('Paste an image URL first.', 'error');
+      localStorage.setItem('hitk_custom_logo', url);
+      setBrandImages(url);
+      showToast('Logo URL applied!', 'success');
+    }
+    function saveBrandingText() {
+      const title = (document.getElementById('customTitleInput')?.value || '').trim() || DEFAULT_TITLE;
+      const subtitle = (document.getElementById('customSubtitleInput')?.value || '').trim() || DEFAULT_SUBTITLE;
+      localStorage.setItem('hitk_brand_title', title);
+      localStorage.setItem('hitk_brand_subtitle', subtitle);
+      loadBranding();
+      showToast('Brand text updated!', 'success');
+    }
+    function resetBranding() {
+      localStorage.removeItem('hitk_custom_logo');
+      localStorage.removeItem('hitk_brand_title');
+      localStorage.removeItem('hitk_brand_subtitle');
+      document.getElementById('customLogoUrlInput').value = '';
+      loadBranding();
+      showToast('Reset to default HITK branding.', 'info');
+    }
+
     function showToast(msg, type = 'info') {
       const box = document.getElementById('toastContainer'), el = document.createElement('div');
       const cls = {
@@ -728,6 +819,7 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       applyTheme(localStorage.getItem('hitk_theme') || 'dark');
+      loadBranding();
       updateSavedBadge();
       setTypeFilter('ALL');
       switchTab('home');

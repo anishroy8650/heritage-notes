@@ -3,37 +3,225 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1020" />
+  <meta name="theme-color" content="#070a14" />
   <title>HITK NotesHub — Heritage Institute of Technology</title>
+
+  <!-- Favicon & Mobile Icon -->
   <link rel="icon" type="image/png" href="image_995439.png" />
   <link rel="apple-touch-icon" href="image_995439.png" />
+
+  <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Supabase JS v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
-    :root { --bg-primary: #090d1a; --glass-bg: rgba(17, 24, 44, 0.72); --glass-border: rgba(255, 255, 255, 0.09); --text-primary: #f1f5f9; --text-muted: #94a3b8; --input-bg: rgba(15, 23, 42, 0.75); --accent-1: #6366f1; }
-    html[data-theme="oled"] { --bg-primary: #000000; --glass-bg: rgba(12, 12, 18, 0.85); --glass-border: rgba(255, 255, 255, 0.1); --input-bg: rgba(18, 18, 26, 0.9); }
-    html[data-theme="light"] { --bg-primary: #f1f5f9; --glass-bg: rgba(255, 255, 255, 0.82); --glass-border: rgba(15, 23, 42, 0.09); --text-primary: #0f172a; --text-muted: #475569; --input-bg: rgba(241, 245, 249, 0.95); }
+    :root {
+      --bg-primary: #060913;
+      --bg-secondary: #0f172a;
+      --glass-bg: rgba(15, 23, 42, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --glass-highlight: rgba(255, 255, 255, 0.05);
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --input-bg: rgba(15, 23, 42, 0.72);
+      --accent-1: #6366f1;
+      --accent-2: #06b6d4;
+      --accent-3: #a855f7;
+      --grid-color: rgba(255, 255, 255, 0.025);
+    }
+
+    html[data-theme="oled"] {
+      --bg-primary: #000000;
+      --bg-secondary: #09090d;
+      --glass-bg: rgba(12, 12, 18, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --input-bg: rgba(16, 16, 24, 0.9);
+      --grid-color: rgba(255, 255, 255, 0.02);
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --glass-highlight: rgba(255, 255, 255, 0.6);
+      --text-primary: #0f172a;
+      --text-muted: #475569;
+      --input-bg: rgba(248, 250, 252, 0.95);
+      --grid-color: rgba(15, 23, 42, 0.035);
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg-primary); color: var(--text-primary); min-height: 100vh; overflow-x: hidden; }
-    .glass { background: var(--glass-bg); backdrop-filter: blur(16px); border: 1px solid var(--glass-border); }
-    .theme-input { background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text-primary); outline: none; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Animated Aurora Mesh + Subtle Grid */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 35%, transparent 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.3;
+      animation: floatOrb 20s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 46vw; height: 46vw; background: radial-gradient(circle, #6366f1, transparent 70%); top: -14vw; left: -12vw; }
+    .orb-2 { width: 42vw; height: 42vw; background: radial-gradient(circle, #06b6d4, transparent 70%); bottom: -14vw; right: -10vw; animation-delay: -7s; }
+    .orb-3 { width: 32vw; height: 32vw; background: radial-gradient(circle, #a855f7, transparent 70%); top: 38%; left: 48%; transform: translate(-50%, -50%); opacity: 0.2; animation-delay: -13s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(32px, -24px) scale(1.08); }
+      100% { transform: translate(-22px, 18px) scale(0.96); }
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .theme-input {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
+    }
+    .theme-input:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+    }
+
     .text-t-primary { color: var(--text-primary); }
     .text-t-muted { color: var(--text-muted); }
-    .tap-spring:active { transform: scale(0.96); }
-    .logo-badge { background: #ffffff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+
+    /* Gradient Shimmer Text */
+    .shimmer-text {
+      background: linear-gradient(90deg, #818cf8, #22d3ee, #c084fc, #818cf8);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 260% center; }
+    }
+
+    /* Animated Note Cards */
+    .note-card {
+      position: relative;
+      transition: transform 0.26s cubic-bezier(.22,1,.36,1), border-color 0.26s ease, box-shadow 0.26s ease;
+      animation: cardIn 0.45s cubic-bezier(.22,1,.36,1) both;
+    }
+    .note-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 18px 40px -12px rgba(99, 102, 241, 0.28);
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* View Transition */
+    .view-fade {
+      animation: viewIn 0.35s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tap-spring {
+      transition: transform 0.18s cubic-bezier(.22,1,.36,1), filter 0.18s ease, opacity 0.18s ease;
+    }
+    .tap-spring:hover { filter: brightness(1.06); }
+    .tap-spring:active { transform: scale(0.95); }
+
+    .logo-badge {
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .logo-badge img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+      animation: pulseRing 2.2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Modal pop */
+    .modal-pop {
+      animation: modalIn 0.25s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
   </style>
 </head>
-<body class="pb-24 md:pb-10">
+<body class="pb-28 md:pb-12">
+
+  <!-- Animated Background -->
+  <div class="bg-mesh">
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
   <header class="sticky top-0 z-40 glass border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <button onclick="switchTab('home')" class="flex items-center gap-3 text-left tap-spring min-w-0">
-        <div class="w-10 h-10 rounded-xl logo-badge shadow-md ring-1 ring-white/20">
-          <img class="brand-logo-img" src="image_995439.png" alt="HITK Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="w-10 h-10 rounded-xl logo-badge shadow-lg ring-2 ring-indigo-400/25">
+          <img class="brand-logo-img" src="image_995439.png" alt="HITK Logo"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-extrabold text-sm">H</div>
         </div>
         <div class="min-w-0">
@@ -41,97 +229,181 @@
           <div class="text-[11px] text-t-muted truncate">Heritage Institute of Technology • Kolkata</div>
         </div>
       </button>
+
+      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-1 p-1 rounded-2xl glass">
         <button data-nav="home" onclick="switchTab('home')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold tap-spring">Notes</button>
-        <button data-nav="bookmarks" onclick="switchTab('bookmarks')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold tap-spring">Saved</button>
-        <button data-nav="admin" onclick="switchTab('admin')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold tap-spring flex items-center gap-1.5"><span>Admin</span><span id="adminDotDesktop" class="w-2 h-2 rounded-full bg-amber-400"></span></button>
+        <button data-nav="bookmarks" onclick="switchTab('bookmarks')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold tap-spring flex items-center gap-1.5">
+          <span>Saved</span>
+          <span id="savedCountBadge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-white/20">0</span>
+        </button>
+        <button data-nav="admin" onclick="switchTab('admin')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold tap-spring flex items-center gap-1.5">
+          <span>Admin</span>
+          <span id="adminDotDesktop" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        </button>
       </nav>
-      <button id="themeToggleBtn" onclick="cycleTheme()" class="w-10 h-10 rounded-xl glass flex items-center justify-center text-t-primary tap-spring text-lg">🌙</button>
+
+      <!-- Theme Switcher -->
+      <button id="themeToggleBtn" onclick="cycleTheme()" title="Switch Theme"
+              class="w-10 h-10 rounded-xl glass flex items-center justify-center text-t-primary tap-spring text-lg">
+        🌙
+      </button>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 pt-5 sm:pt-7 space-y-6">
-    <section id="view-home" class="space-y-5">
-      <div class="glass rounded-3xl p-5 sm:p-7 space-y-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
-          <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="cloudStatusText">Connecting to Cloud...</span>
+  <!-- Main -->
+  <main class="max-w-6xl mx-auto px-4 pt-6 sm:pt-8 space-y-6">
+
+    <!-- ================= HOME VIEW ================= -->
+    <section id="view-home" class="space-y-6 view-fade">
+      <!-- Hero -->
+      <div class="glass rounded-[28px] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 relative overflow-hidden">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+            <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="cloudStatusText">Connecting to Cloud...</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-t-primary">
+            All Semester Notes, <span class="shimmer-text">One Hub</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-t-muted max-w-xl leading-relaxed">
+            Fast access to PDFs, PYQs, images, and exam cheatsheets curated by your Admin. No login needed for students.
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-t-primary">All Semester Notes, One Hub</h1>
-        <p class="text-xs sm:text-sm text-t-muted">Instant access to PDFs, cheatsheets, and PYQs uploaded by your Admin.</p>
+
+        <div class="hidden sm:flex items-center gap-3 shrink-0">
+          <div class="w-20 h-20 rounded-2xl logo-badge shadow-2xl ring-2 ring-indigo-400/35">
+            <img class="brand-logo-img" src="image_995439.png" alt="HITK Emblem"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-extrabold text-3xl">H</div>
+          </div>
+        </div>
       </div>
 
+      <!-- Search + Semester -->
       <div class="flex flex-col sm:flex-row gap-3">
-        <input id="searchInput" type="search" placeholder="Search notes by title or subject..." oninput="renderNotes()" class="flex-1 min-h-[48px] px-4 rounded-2xl theme-input text-sm" />
-        <select id="semesterFilter" onchange="renderNotes()" class="min-h-[48px] px-4 rounded-2xl theme-input text-sm sm:w-44">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-t-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search notes by title or subject..."
+                 oninput="renderNotes()"
+                 class="w-full min-h-[50px] pl-11 pr-4 rounded-2xl theme-input text-sm" />
+        </div>
+        <select id="semesterFilter" onchange="renderNotes()"
+                class="min-h-[50px] px-4 rounded-2xl theme-input text-sm font-medium sm:w-48">
           <option value="ALL">All Semesters</option>
           <option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option>Sem 4</option>
           <option>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option>
         </select>
       </div>
 
+      <!-- Filter Chips -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <button data-type="ALL" onclick="setTypeFilter('ALL')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">All</button>
-        <button data-type="PDF" onclick="setTypeFilter('PDF')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">PDF</button>
-        <button data-type="Image" onclick="setTypeFilter('Image')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">Images</button>
-        <button data-type="PYQ" onclick="setTypeFilter('PYQ')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">PYQ</button>
-        <button data-type="Cheatsheet" onclick="setTypeFilter('Cheatsheet')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">Cheatsheets</button>
-        <button onclick="fetchNotes()" class="ml-auto px-3.5 py-2 rounded-full text-xs font-semibold glass text-t-primary shrink-0 tap-spring">↻ Refresh</button>
+        <button data-type="PDF" onclick="setTypeFilter('PDF')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">📄 PDF</button>
+        <button data-type="Image" onclick="setTypeFilter('Image')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">🖼️ Images</button>
+        <button data-type="PYQ" onclick="setTypeFilter('PYQ')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">📝 PYQ</button>
+        <button data-type="Cheatsheet" onclick="setTypeFilter('Cheatsheet')" class="type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring">⚡ Cheatsheets</button>
+        <button onclick="fetchNotes()" class="ml-auto px-4 py-2 rounded-full text-xs font-semibold glass text-t-primary shrink-0 tap-spring flex items-center gap-1.5">
+          <span id="refreshIcon">↻</span> Refresh
+        </button>
       </div>
 
-      <div id="notesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      <div id="emptyState" class="hidden glass rounded-3xl p-10 text-center space-y-2">
-        <div class="text-4xl">📚</div>
-        <h3 class="font-bold text-base text-t-primary">No notes found</h3>
+      <!-- Notes Grid -->
+      <div id="notesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden glass rounded-3xl p-12 text-center space-y-2.5 view-fade">
+        <div class="text-5xl">📚</div>
+        <h3 class="font-bold text-lg text-t-primary">No notes found</h3>
+        <p class="text-xs sm:text-sm text-t-muted">Try adjusting your filters or sign in as Admin to upload the first note.</p>
       </div>
     </section>
 
-    <section id="view-bookmarks" class="hidden space-y-5">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-t-primary">Saved Notes</h2>
-      <div id="bookmarksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      <div id="bookmarksEmpty" class="hidden glass rounded-3xl p-10 text-center text-xs text-t-muted">No saved notes yet.</div>
+    <!-- ================= BOOKMARKS VIEW ================= -->
+    <section id="view-bookmarks" class="hidden space-y-5 view-fade">
+      <div class="space-y-1">
+        <h2 class="text-2xl font-extrabold text-t-primary">Saved Notes</h2>
+        <p class="text-xs sm:text-sm text-t-muted">Starred notes stored on this device for quick exam revision.</p>
+      </div>
+      <div id="bookmarksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+      <div id="bookmarksEmpty" class="hidden glass rounded-3xl p-12 text-center space-y-2">
+        <div class="text-5xl">⭐</div>
+        <h3 class="font-bold text-lg text-t-primary">No saved notes yet</h3>
+        <p class="text-xs text-t-muted">Tap the star icon on any note to bookmark it here.</p>
+      </div>
     </section>
 
-    <section id="view-admin" class="hidden space-y-5">
-      <div id="adminLockedCard" class="glass rounded-3xl p-6 sm:p-8 max-w-md mx-auto text-center space-y-4">
-        <h2 class="font-extrabold text-xl text-t-primary">Admin Console</h2>
+    <!-- ================= ADMIN VIEW ================= -->
+    <section id="view-admin" class="hidden space-y-5 view-fade">
+      <!-- Locked -->
+      <div id="adminLockedCard" class="glass rounded-[28px] p-7 sm:p-9 max-w-md mx-auto text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center text-white shadow-xl shadow-indigo-500/30 text-2xl">
+          🔐
+        </div>
+        <div class="space-y-1">
+          <h2 class="font-extrabold text-2xl text-t-primary">Admin Console</h2>
+          <p class="text-xs text-t-muted">Sign in with your Supabase Admin email &amp; password to upload, rename, or delete notes.</p>
+        </div>
+
         <form id="adminLoginForm" class="space-y-3 text-left">
-          <input id="adminEmailInput" type="email" required placeholder="Admin Email" class="w-full min-h-[48px] px-4 rounded-2xl theme-input text-sm" />
-          <input id="adminPasswordInput" type="password" required placeholder="Admin Password" class="w-full min-h-[48px] px-4 rounded-2xl theme-input text-sm" />
-          <div id="adminLoginError" class="hidden text-xs text-rose-400"></div>
-          <button id="adminLoginBtn" type="submit" class="w-full min-h-[48px] rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-semibold tap-spring">Sign In as Admin</button>
+          <input id="adminEmailInput" type="email" required placeholder="Admin Email"
+                 class="w-full min-h-[48px] px-4 rounded-2xl theme-input text-sm" />
+          <input id="adminPasswordInput" type="password" required placeholder="Admin Password"
+                 class="w-full min-h-[48px] px-4 rounded-2xl theme-input text-sm" />
+          <div id="adminLoginError" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-2 text-center"></div>
+          <button id="adminLoginBtn" type="submit"
+                  class="w-full min-h-[48px] rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 tap-spring">
+            Sign In as Admin
+          </button>
         </form>
       </div>
 
+      <!-- Unlocked -->
       <div id="adminUnlockedPanel" class="hidden space-y-5">
-        <div class="glass rounded-3xl p-5 flex items-center justify-between gap-3">
+        <div class="glass rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-extrabold text-lg text-t-primary">Admin Dashboard</h2>
-            <p id="adminUserEmail" class="text-xs text-t-muted"></p>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
+              <h2 class="font-extrabold text-lg text-t-primary">Admin Dashboard</h2>
+            </div>
+            <p id="adminUserEmail" class="text-xs text-t-muted mt-0.5"></p>
           </div>
-          <button onclick="adminSignOut()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold tap-spring">Sign Out</button>
+          <button onclick="adminSignOut()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold tap-spring">
+            Sign Out
+          </button>
         </div>
 
-        <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
-          <h3 class="font-bold text-base text-t-primary">Upload New Note</h3>
-          <form id="uploadNoteForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="noteTitle" type="text" required placeholder="Note Title" class="sm:col-span-2 min-h-[48px] px-4 rounded-2xl theme-input text-sm" />
-            <input id="noteSubject" type="text" required placeholder="Subject" class="min-h-[48px] px-4 rounded-2xl theme-input text-sm" />
+        <div class="glass rounded-3xl p-5 sm:p-7 space-y-4">
+          <h3 class="font-bold text-base text-t-primary">Upload New Note to Cloud</h3>
+          <form id="uploadNoteForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <input id="noteTitle" type="text" required placeholder="Note Title (e.g., DSA Unit 2 Notes)"
+                   class="sm:col-span-2 min-h-[48px] px-4 rounded-2xl theme-input text-sm" />
+            <input id="noteSubject" type="text" required placeholder="Subject (e.g., Data Structures)"
+                   class="min-h-[48px] px-4 rounded-2xl theme-input text-sm" />
             <div class="grid grid-cols-2 gap-3">
               <select id="noteSemester" class="min-h-[48px] px-3 rounded-2xl theme-input text-sm">
                 <option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option>Sem 4</option>
                 <option>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option>
               </select>
               <select id="noteType" class="min-h-[48px] px-3 rounded-2xl theme-input text-sm">
-                <option value="PDF">PDF</option><option value="Image">Image</option><option value="PYQ">PYQ</option><option value="Cheatsheet">Cheatsheet</option>
+                <option value="PDF">PDF</option>
+                <option value="Image">Image</option>
+                <option value="PYQ">PYQ</option>
+                <option value="Cheatsheet">Cheatsheet</option>
               </select>
             </div>
-            <input id="noteFile" type="file" required class="sm:col-span-2 min-h-[48px] p-2.5 rounded-2xl theme-input text-xs" />
-            <button id="uploadSubmitBtn" type="submit" class="sm:col-span-2 min-h-[48px] rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-semibold tap-spring">Upload Note for Everyone</button>
+            <input id="noteFile" type="file" required
+                   class="sm:col-span-2 min-h-[48px] p-2.5 rounded-2xl theme-input text-xs file:mr-3 file:py-1.5 file:px-3.5 file:rounded-xl file:border-0 file:bg-indigo-500/25 file:text-indigo-200 file:font-semibold" />
+            <button id="uploadSubmitBtn" type="submit"
+                    class="sm:col-span-2 min-h-[50px] rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 tap-spring">
+              Upload Note for Everyone
+            </button>
           </form>
         </div>
 
-        <div class="glass rounded-3xl p-5 sm:p-6 space-y-3">
+        <div class="glass rounded-3xl p-5 sm:p-7 space-y-3">
           <h3 class="font-bold text-base text-t-primary">Manage Uploaded Notes</h3>
           <div id="adminNotesList" class="space-y-2.5"></div>
         </div>
@@ -139,16 +411,24 @@
     </section>
   </main>
 
+  <!-- Mobile Bottom Nav -->
   <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 glass rounded-2xl p-1.5 grid grid-cols-3 gap-1 shadow-2xl">
-    <button data-nav="home" onclick="switchTab('home')" class="nav-btn min-h-[46px] rounded-xl text-xs font-semibold flex flex-col items-center justify-center gap-0.5 tap-spring"><span>📚</span><span>Notes</span></button>
-    <button data-nav="bookmarks" onclick="switchTab('bookmarks')" class="nav-btn min-h-[46px] rounded-xl text-xs font-semibold flex flex-col items-center justify-center gap-0.5 tap-spring"><span>⭐</span><span>Saved</span></button>
-    <button data-nav="admin" onclick="switchTab('admin')" class="nav-btn min-h-[46px] rounded-xl text-xs font-semibold flex flex-col items-center justify-center gap-0.5 tap-spring"><span>🔐</span><span>Admin</span></button>
+    <button data-nav="home" onclick="switchTab('home')" class="nav-btn min-h-[48px] rounded-xl text-xs font-semibold flex flex-col items-center justify-center gap-0.5 tap-spring">
+      <span class="text-base">📚</span><span>Notes</span>
+    </button>
+    <button data-nav="bookmarks" onclick="switchTab('bookmarks')" class="nav-btn min-h-[48px] rounded-xl text-xs font-semibold flex flex-col items-center justify-center gap-0.5 tap-spring">
+      <span class="text-base">⭐</span><span>Saved</span>
+    </button>
+    <button data-nav="admin" onclick="switchTab('admin')" class="nav-btn min-h-[48px] rounded-xl text-xs font-semibold flex flex-col items-center justify-center gap-0.5 tap-spring">
+      <span class="text-base">🔐</span><span>Admin</span>
+    </button>
   </nav>
 
-  <div id="renameModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-    <div class="glass rounded-3xl p-6 w-full max-w-md space-y-4">
+  <!-- Rename Modal -->
+  <div id="renameModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="glass rounded-3xl p-6 w-full max-w-md space-y-4 modal-pop">
       <h3 class="font-bold text-lg text-t-primary">Rename Note</h3>
-      <input id="renameInput" type="text" class="w-full min-h-[48px] px-4 rounded-2xl theme-input text-sm" />
+      <input id="renameInput" type="text" class="w-full min-h-[48px] px-4 rounded-2xl theme-input text-sm" placeholder="New title" />
       <div class="flex gap-2 justify-end">
         <button onclick="closeRenameModal()" class="px-4 py-2.5 rounded-xl glass text-xs font-semibold text-t-primary tap-spring">Cancel</button>
         <button onclick="confirmRename()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-xs font-semibold tap-spring">Save</button>
@@ -156,6 +436,7 @@
     </div>
   </div>
 
+  <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-24 md:bottom-6 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
@@ -167,21 +448,59 @@
     let savedBookmarks = JSON.parse(localStorage.getItem('hitk_bookmarks') || '[]');
     const THEMES = ['dark', 'oled', 'light'], THEME_ICONS = { dark: '🌙', oled: '🖤', light: '☀️' };
 
-    function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); localStorage.setItem('hitk_theme', t); document.getElementById('themeToggleBtn').textContent = THEME_ICONS[t] || '🌙'; }
-    function cycleTheme() { const c = document.documentElement.getAttribute('data-theme') || 'dark'; applyTheme(THEMES[(THEMES.indexOf(c) + 1) % THEMES.length]); }
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('hitk_theme', t);
+      document.getElementById('themeToggleBtn').textContent = THEME_ICONS[t] || '🌙';
+    }
+    function cycleTheme() {
+      const c = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(THEMES[(THEMES.indexOf(c) + 1) % THEMES.length]);
+    }
     function showToast(msg, type = 'info') {
       const box = document.getElementById('toastContainer'), el = document.createElement('div');
-      const cls = { success: 'bg-emerald-600/95', error: 'bg-rose-600/95', info: 'bg-indigo-600/95' };
-      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl text-white text-xs font-semibold shadow-xl ${cls[type] || cls.info}`;
-      el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 3000);
+      const cls = {
+        success: 'bg-emerald-600/95 border-emerald-400/40',
+        error: 'bg-rose-600/95 border-rose-400/40',
+        info: 'bg-indigo-600/95 border-indigo-400/40'
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl text-white text-xs font-semibold shadow-2xl border modal-pop ${cls[type] || cls.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
     }
-    function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function formatSize(bytes) {
+      if (!bytes) return '';
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+    function updateSavedBadge() {
+      const badge = document.getElementById('savedCountBadge');
+      if (!badge) return;
+      badge.textContent = savedBookmarks.length;
+      badge.classList.toggle('hidden', savedBookmarks.length === 0);
+    }
     function switchTab(tab) {
       currentTab = tab;
-      ['home', 'bookmarks', 'admin'].forEach(t => document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tab));
+      ['home', 'bookmarks', 'admin'].forEach(t => {
+        const el = document.getElementById(`view-${t}`);
+        if (!el) return;
+        const show = t === tab;
+        el.classList.toggle('hidden', !show);
+        if (show) { el.classList.remove('view-fade'); void el.offsetWidth; el.classList.add('view-fade'); }
+      });
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.nav === tab;
-        btn.className = active ? 'nav-btn px-4 py-2 rounded-xl text-sm font-semibold tap-spring bg-gradient-to-r from-indigo-500 to-cyan-500 text-white' : 'nav-btn px-4 py-2 rounded-xl text-sm font-semibold tap-spring text-t-muted';
+        btn.classList.toggle('bg-gradient-to-r', active);
+        btn.classList.toggle('from-indigo-500', active);
+        btn.classList.toggle('to-cyan-500', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-md', active);
+        btn.classList.toggle('text-t-muted', !active);
       });
       if (tab === 'bookmarks') renderBookmarks();
       if (tab === 'admin') renderAdminList();
@@ -190,49 +509,79 @@
       currentTypeFilter = type;
       document.querySelectorAll('.type-chip').forEach(btn => {
         const active = btn.dataset.type === type;
-        btn.className = active ? 'type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring bg-gradient-to-r from-indigo-500 to-cyan-500 text-white' : 'type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring glass text-t-muted';
+        btn.className = active
+          ? 'type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-md shadow-indigo-500/25'
+          : 'type-chip px-4 py-2 rounded-full text-xs font-semibold shrink-0 tap-spring glass text-t-muted';
       });
       renderNotes();
     }
     function toggleBookmark(id) {
-      savedBookmarks = savedBookmarks.includes(id) ? savedBookmarks.filter(x => x !== id) : [...savedBookmarks, id];
+      const adding = !savedBookmarks.includes(id);
+      savedBookmarks = adding ? [...savedBookmarks, id] : savedBookmarks.filter(x => x !== id);
       localStorage.setItem('hitk_bookmarks', JSON.stringify(savedBookmarks));
-      renderNotes(); if (currentTab === 'bookmarks') renderBookmarks();
+      updateSavedBadge();
+      showToast(adding ? 'Saved for quick revision!' : 'Removed from Saved', adding ? 'success' : 'info');
+      renderNotes();
+      if (currentTab === 'bookmarks') renderBookmarks();
     }
-    function noteCardHTML(n) {
+    function noteCardHTML(n, idx = 0) {
       const starred = savedBookmarks.includes(n.id);
-      return `<article class="glass rounded-3xl p-5 flex flex-col justify-between gap-4">
-        <div class="space-y-2">
+      const badge = n.file_type === 'PYQ'
+        ? 'bg-amber-500/15 text-amber-300 border-amber-500/25'
+        : n.file_type === 'Cheatsheet'
+        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25'
+        : n.file_type === 'Image'
+        ? 'bg-pink-500/15 text-pink-300 border-pink-500/25'
+        : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/25';
+
+      return `<article style="animation-delay:${Math.min(idx * 45, 320)}ms" class="glass note-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-300">${escapeHtml(n.file_type || 'PDF')} • ${escapeHtml(n.semester || '')}</span>
-            <button onclick="toggleBookmark('${n.id}')" class="text-lg tap-spring">${starred ? '⭐' : '☆'}</button>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badge}">${escapeHtml(n.file_type || 'PDF')}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/5 text-t-muted border border-white/10">${escapeHtml(n.semester || '')}</span>
+            </div>
+            <button onclick="toggleBookmark('${n.id}')" title="Save Note" class="text-lg tap-spring leading-none">${starred ? '⭐' : '☆'}</button>
           </div>
-          <h3 class="font-bold text-base text-t-primary break-words">${escapeHtml(n.title)}</h3>
-          <p class="text-xs text-t-muted">${escapeHtml(n.subject || 'General')}</p>
+          <h3 class="font-bold text-base leading-snug text-t-primary break-words">${escapeHtml(n.title)}</h3>
+          <p class="text-xs text-t-muted">${escapeHtml(n.subject || 'General')}${n.size ? ' • ' + formatSize(n.size) : ''}</p>
         </div>
-        <a href="${escapeHtml(n.file_url || '#')}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-xs font-semibold flex items-center justify-center tap-spring">Open / Download ↗</a>
+        <a href="${escapeHtml(n.file_url || '#')}" target="_blank" rel="noopener noreferrer"
+           class="w-full min-h-[44px] rounded-xl bg-gradient-to-r from-indigo-500/20 to-cyan-500/20 hover:from-indigo-500 hover:to-cyan-500 border border-indigo-500/30 text-t-primary hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all tap-spring">
+          <span>Open / Download</span><span>↗</span>
+        </a>
       </article>`;
     }
     function renderNotes() {
       const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
       const sem = document.getElementById('semesterFilter')?.value || 'ALL';
-      const rows = allNotes.filter(n => (!q || (n.title || '').toLowerCase().includes(q) || (n.subject || '').toLowerCase().includes(q)) && (sem === 'ALL' || n.semester === sem) && (currentTypeFilter === 'ALL' || n.file_type === currentTypeFilter));
-      document.getElementById('notesGrid').innerHTML = rows.map(noteCardHTML).join('');
+      const rows = allNotes.filter(n =>
+        (!q || (n.title || '').toLowerCase().includes(q) || (n.subject || '').toLowerCase().includes(q)) &&
+        (sem === 'ALL' || n.semester === sem) &&
+        (currentTypeFilter === 'ALL' || n.file_type === currentTypeFilter)
+      );
+      document.getElementById('notesGrid').innerHTML = rows.map((n, i) => noteCardHTML(n, i)).join('');
       document.getElementById('emptyState').classList.toggle('hidden', rows.length > 0);
     }
     function renderBookmarks() {
       const rows = allNotes.filter(n => savedBookmarks.includes(n.id));
-      document.getElementById('bookmarksGrid').innerHTML = rows.map(noteCardHTML).join('');
+      document.getElementById('bookmarksGrid').innerHTML = rows.map((n, i) => noteCardHTML(n, i)).join('');
       document.getElementById('bookmarksEmpty').classList.toggle('hidden', rows.length > 0);
     }
     function renderAdminList() {
       const el = document.getElementById('adminNotesList');
-      if (!allNotes.length) { el.innerHTML = '<p class="text-xs text-t-muted text-center py-4">No notes uploaded yet.</p>'; return; }
-      el.innerHTML = allNotes.map(n => `<div class="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-white/5 border border-white/10">
-        <div class="min-w-0"><div class="font-semibold text-sm text-t-primary truncate">${escapeHtml(n.title)}</div><div class="text-[11px] text-t-muted">${escapeHtml(n.subject)} • ${escapeHtml(n.semester)}</div></div>
+      if (!allNotes.length) {
+        el.innerHTML = '<p class="text-xs text-t-muted text-center py-5">No notes uploaded yet.</p>';
+        return;
+      }
+      el.innerHTML = allNotes.map(n => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-400/30 transition-colors">
+        <div class="min-w-0">
+          <div class="font-semibold text-sm text-t-primary truncate">${escapeHtml(n.title)}</div>
+          <div class="text-[11px] text-t-muted">${escapeHtml(n.subject)} • ${escapeHtml(n.semester)} • ${escapeHtml(n.file_type || 'PDF')}</div>
+        </div>
         <div class="flex gap-2 shrink-0">
-          <button onclick="openRenameModal('${n.id}')" class="px-3 py-2 rounded-xl bg-indigo-500/15 text-indigo-300 text-xs font-semibold">Rename</button>
-          <button onclick="deleteNote('${n.id}')" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-semibold">Delete</button>
+          <button onclick="openRenameModal('${n.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold tap-spring">Rename</button>
+          <button onclick="deleteNote('${n.id}')" class="px-3.5 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold tap-spring">Delete</button>
         </div>
       </div>`).join('');
     }
@@ -240,63 +589,128 @@
       if (!supabaseClient) return;
       const dot = document.getElementById('cloudStatusDot'), txt = document.getElementById('cloudStatusText');
       const { data, error } = await supabaseClient.from('notes').select('*').order('created_at', { ascending: false });
-      if (error) { dot.className = 'w-2 h-2 rounded-full bg-amber-400'; txt.textContent = error.message; return; }
+      if (error) {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = error.message;
+        return;
+      }
       allNotes = data || [];
-      dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      dot.className = 'w-2 h-2 rounded-full bg-emerald-400 pulse-dot';
       txt.textContent = `Supabase Connected • ${allNotes.length} Note${allNotes.length === 1 ? '' : 's'}`;
-      renderNotes(); renderBookmarks(); renderAdminList();
+      renderNotes();
+      renderBookmarks();
+      renderAdminList();
     }
     function updateAdminUI() {
       document.getElementById('adminLockedCard').classList.toggle('hidden', !!currentAdminUser);
       document.getElementById('adminUnlockedPanel').classList.toggle('hidden', !currentAdminUser);
-      document.getElementById('adminDotDesktop').className = `w-2 h-2 rounded-full ${currentAdminUser ? 'bg-emerald-400' : 'bg-amber-400'}`;
-      if (currentAdminUser) { document.getElementById('adminUserEmail').textContent = `Signed in as ${currentAdminUser.email}`; renderAdminList(); }
+      document.getElementById('adminDotDesktop').className = `w-2 h-2 rounded-full ${currentAdminUser ? 'bg-emerald-400 pulse-dot' : 'bg-amber-400'}`;
+      if (currentAdminUser) {
+        document.getElementById('adminUserEmail').textContent = `Signed in as ${currentAdminUser.email}`;
+        renderAdminList();
+      }
     }
-    async function adminSignOut() { await supabaseClient.auth.signOut(); currentAdminUser = null; updateAdminUI(); showToast('Signed out'); }
-    function openRenameModal(id) { const n = allNotes.find(x => x.id === id); if (!n) return; renameTargetId = id; document.getElementById('renameInput').value = n.title; document.getElementById('renameModal').classList.remove('hidden'); }
-    function closeRenameModal() { renameTargetId = null; document.getElementById('renameModal').classList.add('hidden'); }
+    async function adminSignOut() {
+      await supabaseClient.auth.signOut();
+      currentAdminUser = null;
+      updateAdminUI();
+      showToast('Signed out of Admin Mode');
+    }
+    function openRenameModal(id) {
+      const n = allNotes.find(x => x.id === id);
+      if (!n) return;
+      renameTargetId = id;
+      document.getElementById('renameInput').value = n.title;
+      document.getElementById('renameModal').classList.remove('hidden');
+    }
+    function closeRenameModal() {
+      renameTargetId = null;
+      document.getElementById('renameModal').classList.add('hidden');
+    }
     async function confirmRename() {
       const title = document.getElementById('renameInput').value.trim();
       if (!title || !renameTargetId) return;
       const { error } = await supabaseClient.from('notes').update({ title }).eq('id', renameTargetId);
       if (error) return showToast(error.message, 'error');
-      closeRenameModal(); showToast('Renamed!', 'success'); fetchNotes();
+      closeRenameModal();
+      showToast('Note renamed!', 'success');
+      fetchNotes();
     }
     async function deleteNote(id) {
       const n = allNotes.find(x => x.id === id);
       if (n?.file_path) await supabaseClient.storage.from(SUPABASE_BUCKET).remove([n.file_path]);
       const { error } = await supabaseClient.from('notes').delete().eq('id', id);
       if (error) return showToast(error.message, 'error');
-      showToast('Deleted!', 'success'); fetchNotes();
+      showToast('Note deleted!', 'success');
+      fetchNotes();
     }
+
     window.addEventListener('DOMContentLoaded', async () => {
-      applyTheme(localStorage.getItem('hitk_theme') || 'dark'); setTypeFilter('ALL'); switchTab('home');
+      applyTheme(localStorage.getItem('hitk_theme') || 'dark');
+      updateSavedBadge();
+      setTypeFilter('ALL');
+      switchTab('home');
+
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
       const { data: { session } } = await supabaseClient.auth.getSession();
-      currentAdminUser = session?.user || null; updateAdminUI();
-      supabaseClient.auth.onAuthStateChange((_e, s) => { currentAdminUser = s?.user || null; updateAdminUI(); });
+      currentAdminUser = session?.user || null;
+      updateAdminUI();
+      supabaseClient.auth.onAuthStateChange((_e, s) => {
+        currentAdminUser = s?.user || null;
+        updateAdminUI();
+      });
       fetchNotes();
+
       document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const err = document.getElementById('adminLoginError'); err.classList.add('hidden');
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ email: adminEmailInput.value.trim(), password: adminPasswordInput.value });
+        const err = document.getElementById('adminLoginError');
+        const btn = document.getElementById('adminLoginBtn');
+        err.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = 'Signing in...';
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: adminEmailInput.value.trim(),
+          password: adminPasswordInput.value
+        });
+        btn.disabled = false;
+        btn.textContent = 'Sign In as Admin';
         if (error) { err.textContent = error.message; err.classList.remove('hidden'); return; }
-        currentAdminUser = data.user; updateAdminUI(); showToast('Signed in!', 'success');
+        currentAdminUser = data.user;
+        updateAdminUI();
+        showToast('Welcome back, Admin!', 'success');
       });
+
       document.getElementById('uploadNoteForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const file = noteFile.files?.[0]; if (!file) return;
-        const btn = uploadSubmitBtn; btn.disabled = true; btn.textContent = 'Uploading...';
+        const file = noteFile.files?.[0];
+        if (!file) return;
+        const btn = uploadSubmitBtn;
+        btn.disabled = true;
+        btn.textContent = 'Uploading to Supabase...';
         try {
           const path = `${noteSemester.value.replace(/\s+/g, '_')}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
           const { error: upErr } = await supabaseClient.storage.from(SUPABASE_BUCKET).upload(path, file);
           if (upErr) throw upErr;
           const { data: pub } = supabaseClient.storage.from(SUPABASE_BUCKET).getPublicUrl(path);
-          const { error: dbErr } = await supabaseClient.from('notes').insert([{ title: noteTitle.value.trim(), subject: noteSubject.value.trim(), semester: noteSemester.value, file_type: noteType.value, file_url: pub.publicUrl, file_path: path, size: file.size || 0 }]);
+          const { error: dbErr } = await supabaseClient.from('notes').insert([{
+            title: noteTitle.value.trim(),
+            subject: noteSubject.value.trim(),
+            semester: noteSemester.value,
+            file_type: noteType.value,
+            file_url: pub.publicUrl,
+            file_path: path,
+            size: file.size || 0
+          }]);
           if (dbErr) throw dbErr;
-          e.target.reset(); showToast('Uploaded!', 'success'); fetchNotes();
-        } catch (err) { showToast(err.message || 'Upload failed', 'error'); }
-        finally { btn.disabled = false; btn.textContent = 'Upload Note for Everyone'; }
+          e.target.reset();
+          showToast('Note uploaded for everyone!', 'success');
+          fetchNotes();
+        } catch (err) {
+          showToast(err.message || 'Upload failed', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Upload Note for Everyone';
+        }
       });
     });
   </script>
